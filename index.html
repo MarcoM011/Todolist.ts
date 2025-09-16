@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Officina TodoList</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">Torque Lab</div>
+    <ul class="nav-links">
+      <li><a href="#" id="nav-home">Home</a></li>
+      <li><a href="#" id="nav-autos">Auto in Entrata</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <!-- SEZIONE HOME -->
+    <section id="home-section">
+      <h1>Gestione Auto</h1>
+
+      <div class="add-auto-section">
+        <input type="text" id="auto-input" placeholder="Targa / Modello auto">
+        <button id="add-auto-btn">Aggiungi Auto</button>
+      </div>
+
+      <div id="autos-list" class="autos-list">
+        <!-- Card auto generate qui -->
+      </div>
+    </section>
+
+    <!-- SEZIONE AUTO IN ENTRATA -->
+    <section id="autos-section" class="autos-table-section" style="display:none;">
+      <h1>Lista Auto in Entrata</h1>
+      <table id="autos-table">
+        <thead>
+          <tr>
+            <th>Auto</th>
+            <th>Lavori</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Righe generate qui -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Usa uno dei due script -->
+  <!-- <script type"module" src="main-array.js"></script> -->
+  <script type="module" src="dist/main-array.js"></script>
+
+  <!-- Script per switchare le sezioni -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const homeSection = document.getElementById('home-section');
+      const autosSection = document.getElementById('autos-section');
+      const navHome = document.getElementById('nav-home');
+      const navAutos = document.getElementById('nav-autos');
+
+      navHome.addEventListener('click', (e) => {
+        e.preventDefault();
+        homeSection.style.display = 'block';
+        autosSection.style.display = 'none';
+      });
+
+      navAutos.addEventListener('click', (e) => {
+        e.preventDefault();
+        homeSection.style.display = 'none';
+        autosSection.style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
